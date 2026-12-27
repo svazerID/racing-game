@@ -430,7 +430,7 @@ function drawMap(){const px=a=>120+(a-mapCx)*mapK,py=b=>120+(b-mapCz)*mapK;mc.cl
 const needRotate=()=>innerHeight>innerWidth*1.05&&matchMedia('(hover:none),(pointer:coarse)').matches;
 $('rotate').hidden=true;
 let ch=0,last=performance.now(),frames=0,acc=0,wroll=0;const want=new T.Vector3(),look=new T.Vector3();
-R.setAnimationLoop(now=>{window.__fr=(window.__fr||0)+1;
+R.setAnimationLoop(now=>{
  const raw=(now-last)/1000,dt=Math.min(raw,.05);last=now;
  const rot=needRotate();$('rotate').hidden=!rot;document.body.classList.toggle('rot',rot);const blocked=rot||!$('start').hidden||paused||!$('finish').hidden;if(blocked){last=now;for(const k in keys)keys[k]=0;R.render(S,C);return}
  acc+=raw;frames++;if(acc>2){const fps=frames/acc;if(q==0){const s=fps<40?Math.max(.5,scale-.15):fps>55?Math.min(1,scale+.1):scale;if(s!=scale){scale=s;quality()}}acc=frames=0}
@@ -479,13 +479,4 @@ R.setAnimationLoop(now=>{window.__fr=(window.__fr||0)+1;
  {let n=null,nd=1e9;for(const r of rivals){const ex=x-r.g.position.x,ez=z-r.g.position.z,e=Math.hypot(ex,ez);if(e<nd){nd=e;n={ex,ez}}}const rv=$('riv');if(n&&nd<70){rv.hidden=false;rv.firstElementChild.style.transform=`rotate(${Math.atan2(n.ex,n.ez)-h}rad)`}else rv.hidden=true}
  drawMap();if(q==1||(q==0&&scale<.85))R.render(S,C);else comp.render();
 });
-// hook debug untuk verifikasi otomatis
-window.__ls=()=>({trackIdx,LEN,PTn:PT.length,mapK,rivals:rivals.length,rankOf:$('rankOf').textContent,lapOf:$('lapOf').textContent,rank:rank(),x,z,vf:Math.abs(vx*Math.sin(h)+vz*Math.cos(h)),go,cd,finished,paused,startHidden:startEl.hidden,cfg:{...cfg},rvMax:rivals.map(r=>r.max),rvMesh:rivals.filter(r=>r.mesh).length,carColor:paint.color.getHex(),nit,nitOn,cdTxt:$('cd').textContent,finHidden:$('finish').hidden,pausedHidden:$('pause').hidden,medal:$('medal').className,best,snd,time:performance.now(),cam,drvVis:playerDriver?playerDriver.visible:null,steerW:!!steerW});
-window.__setTrack=i=>{cfg.track=i;buildTrack(i);setupRace();reset()};
-window.__key=(k,v)=>{keys[k]=v?1:0};
-window.__cfg=o=>Object.assign(cfg,o);
-window.__reset=()=>{setupRace();reset()};
-window.__finish=()=>showFinish(1,123456,40123);
-window.__nit=v=>{nit=v};
-window.__go=()=>{cd=0;go=true;t0=lapT=performance.now()};
 </script></body></html>
