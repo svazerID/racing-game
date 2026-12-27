@@ -7,6 +7,7 @@ Panduan untuk agen yang bekerja di repo ini.
 
 ## Struktur
 - `index.html` — seluruh game (satu file, ~14 MB): CSS, markup, GLB (`#glb`) + HDR (`#hdr`) sebagai base64 di `<script type="text/plain">`, dan satu `<script type="module">` (Three.js 0.160 via import map CDN).
+- `LICENSE` — MIT (©2026 Svazer).
 - `docs/superpowers/plans/2026-12-27-fitur-besar-balapan.md` — rencana 12 task fitur besar (sudah selesai).
 - Tidak ada build step, tidak ada dependency lokal, tidak ada test runner. Semua kode ada di dalam `index.html`.
 

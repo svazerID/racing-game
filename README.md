@@ -49,5 +49,8 @@ Di HP: gunakan **mode landscape** (overlay akan meminta memutar layar bila portr
 ## Verifikasi cepat
 Tidak ada test runner. Cek sintaks modul JS dengan mengekstrak `<script type="module">` lalu `node --check`, dan uji di browser (lihat `AGENTS.md`).
 
+## Lisensi
+MIT — lihat [LICENSE](LICENSE).
+
 ## Kredit
 ©2026-Svazer
