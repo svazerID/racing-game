@@ -288,7 +288,7 @@ const bark=mat(0xffffff,{map:tx(g=>{g.fillStyle='#5d4630';g.fillRect(0,0,256,256
 function trackTrees(){seed=7;tg.length=0;for(let n=0;n<TREE;){const x=rnd()*1040-520,z=rnd()*1040-520;if(near(x,z).r<30||(Math.abs(x)<50&&z>-30&&z<112))continue;tg.push({x,z,s:.75+rnd()*.85,r:rnd()*6.28});o.scale.setScalar(tg[n].s);o.position.set(x,0,z);o.rotation.y=tg[n].r;o.updateMatrix();trunk.setMatrixAt(n++,o.matrix)}trunk.instanceMatrix.needsUpdate=true;trunk.castShadow=true;for(let i=0;i<90;i++){const t=makeTree();trunk.getMatrixAt(i,o.matrix);o.matrix.decompose(t.position,t.quaternion,t.scale);trackGroup.add(t)}crown=new T.InstancedMesh(blobGeo(1.5),leafM[2],TREE-90);crown.castShadow=crown.receiveShadow=true;for(let i=90;i<TREE;i++){const t=tg[i];o.position.set(t.x,4.9*t.s,t.z);o.scale.setScalar(1.15*t.s);o.rotation.y=t.r;o.updateMatrix();crown.setMatrixAt(i-90,o.matrix)}trackGroup.add(crown,trunk)}
 // mobil: model GLB
 const car=new T.Group(),body=new T.Group();car.add(body);S.add(car);const wheels=[];let carModel=null,playerDriver=null,steerW=null;
-function addRivalMesh(r){if(!carModel||r.mesh)return;const k=carModel.clone(true),b=k.getObjectByName('body');b.material=paint.clone();b.material.color.set(r.c);r.g.add(k);const dv=makeDriver(0x24272d,r.c);dv.position.set(.35,0,.09);r.g.add(dv);r.mesh=k}
+function addRivalMesh(r){if(!carModel||r.mesh)return;const k=carModel.clone(true);for(const n of['interior_light','leather','interior_dark','chrome','brakes','plastic_gray','lights_red','carbon_fibre_trim','carbon fibre','carpet','carbon_fibre','wipers','metal','trim','steering_wheel','grills','glass','leds','blue','yellow_trim','brakes']){const o=k.getObjectByName(n);if(o)o.visible=false}k.traverse(o=>{o.castShadow=o.receiveShadow=false});const b=k.getObjectByName('body');b.material=paint.clone();b.material.color.set(r.c);r.g.add(k);const dv=makeDriver(0x24272d,r.c);dv.position.set(.35,0,.09);dv.scale.setScalar(.8);r.g.add(dv);r.mesh=k}
 const paint=new T.MeshPhysicalMaterial({color:0x8c0a10,metalness:1,roughness:.42,clearcoat:1,clearcoatRoughness:.03});
 const chrome=new T.MeshStandardMaterial({color:0xdfe2e6,metalness:1,roughness:.28});
 const glass=new T.MeshPhysicalMaterial({color:0x1a2228,metalness:.3,roughness:.02,transparent:true,opacity:.55,clearcoat:1});
@@ -430,7 +430,7 @@ function drawMap(){const px=a=>120+(a-mapCx)*mapK,py=b=>120+(b-mapCz)*mapK;mc.cl
 const needRotate=()=>innerHeight>innerWidth*1.05&&matchMedia('(hover:none),(pointer:coarse)').matches;
 $('rotate').hidden=true;
 let ch=0,last=performance.now(),frames=0,acc=0,wroll=0;const want=new T.Vector3(),look=new T.Vector3();
-R.setAnimationLoop(now=>{
+R.setAnimationLoop(now=>{window.__fr=(window.__fr||0)+1;
  const raw=(now-last)/1000,dt=Math.min(raw,.05);last=now;
  const rot=needRotate();$('rotate').hidden=!rot;document.body.classList.toggle('rot',rot);const blocked=rot||!$('start').hidden||paused||!$('finish').hidden;if(blocked){last=now;for(const k in keys)keys[k]=0;R.render(S,C);return}
  acc+=raw;frames++;if(acc>2){const fps=frames/acc;if(q==0){const s=fps<40?Math.max(.5,scale-.15):fps>55?Math.min(1,scale+.1):scale;if(s!=scale){scale=s;quality()}}acc=frames=0}
@@ -454,7 +454,7 @@ R.setAnimationLoop(now=>{
  for(const [k,p] of fl.entries()){p.position.set(x-fx*2.25-fz*(k?.34:-.34),.42,z-fz*2.25+fx*(k?.34:-.34));p.material.opacity+=((nitOn?.85:.0)-p.material.opacity)*Math.min(1,12*dt);p.scale.setScalar(nitOn?(.7+Math.random()*.6):.4)}
  const ci=near(x,z).i;pp+=((ci-pi0+N*1.5)%N)-N/2;pi0=ci;
  if(go&&pp>=lap*N){const t=now-lapT;lapT=now;if(!best||t<best){const rec=!!best;best=t;try{localStorage.setItem(bestKey,t)}catch(e){}toast((rec?'Rekor lap baru! ':'Waktu terbaik: ')+fmt(t),rec);const tb=$('toast');tb.classList.add('rec');setTimeout(()=>tb.classList.remove('rec'),1300)}if(++lap>laps){showFinish(rank(),now-t0,best)}}
- document.body.classList.toggle('racing',go);$('rank').textContent=rank();$('lapN').textContent=Math.min(lap,LAPS);$('tCur').textContent=go?fmt(now-lapT):'--';$('tBest').textContent=best?fmt(best):'--';if(go&&age<2&&$('toast').classList.contains('on'))toast('');
+ document.body.classList.toggle('racing',go);$('rank').textContent=rank();$('lapN').textContent=Math.min(lap,laps);$('tCur').textContent=go?fmt(now-lapT):'--';$('tBest').textContent=best?fmt(best):'--';if(go&&age<2&&$('toast').classList.contains('on'))toast('');
  fx=Math.sin(h);fz=Math.cos(h);
  if(cam==4){const ox=.35,ex=x+fx*.12+Math.cos(h)*ox,ez=z+fz*.12-Math.sin(h)*ox;want.set(ex,1.14,ez);look.set(ex+Math.sin(h+st*.16)*10,1.06,ez+Math.cos(h+st*.16)*10)}
  else if(cam==2){want.set(x+fx*.4,2,z+fz*.4);look.set(x+fx*20,1.6,z+fz*20)}
